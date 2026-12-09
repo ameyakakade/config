@@ -30,6 +30,7 @@
       cloc
       exiftool
 
+      lean
       cabal-install
       haskell-language-server
       (haskellPackages.ghcWithPackages( hp: [ hp.tidal ] )) # this worked

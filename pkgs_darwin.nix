@@ -8,5 +8,6 @@
     with pkgs ;[
       aerospace
       autoraise
+      opam
     ];
 }
