@@ -6,15 +6,19 @@
     nix-darwin.url                    = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     hardware.url                      = "path:/etc/nixos";
+    npmpd.url                         = "github:ameyakakade/npmpd/master";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, hardware }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, hardware, npmpd }:
     {
       # Build darwin flake using:
       # $ darwin-rebuild build --flake .#simple
       darwinConfigurations."ameya" = nix-darwin.lib.darwinSystem {
         modules = [ ./settings_common.nix ./settings_darwin.nix ./pkgs_common.nix ./pkgs_darwin.nix ];
-        specialArgs = { inherit self; };
+        specialArgs = {
+          inherit self;
+          npmpd = npmpd.packages.aarch64-darwin.default;
+        };
       };
 
       nixosConfigurations."ameya" = nixpkgs.lib.nixosSystem {

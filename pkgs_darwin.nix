@@ -1,13 +1,15 @@
 {
   pkgs,
+  npmpd,
   lib,
   ...
 }:
 {
   environment.systemPackages =
-    with pkgs ;[
-      aerospace
-      autoraise
-      opam
+    [
+      pkgs.aerospace
+      pkgs.autoraise
+      pkgs.opam
+      npmpd
     ];
 }
