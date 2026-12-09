@@ -25,4 +25,10 @@
 
   # use fingerprint for sudo
   security.pam.services.sudo_local.touchIdAuth = true;
+
+  system.defaults.CustomUserPreferences = {
+    NSGlobalDomain = {
+      AppleFontSmoothing = 0;
+    };
+};
 }
