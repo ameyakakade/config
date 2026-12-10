@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs,  ... }:
+{ config, pkgs, lib,  ... }:
 
 {
 
@@ -48,6 +48,23 @@
   };
 
   services.tailscale.enable = true;
+    
+  services.navidrome = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+       MusicFolder = "/home/ameya/Music/";
+       Address = "0.0.0.0";
+       PID.Album = "folder";
+     };
+  };
+
+
+    # MOVE MUSIC FOLDER OUT OF HOME
+  systemd.services.navidrome.serviceConfig = {
+    ProtectHome = lib.mkForce false;
+    BindReadOnlyPaths = [ "/home/ameya/Music" ];
+  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."ameya" = {
@@ -132,9 +149,10 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+  services.openssh.settings.X11Forwarding = true;
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedTCPPorts = [ 4533 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;

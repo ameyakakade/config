@@ -2,8 +2,8 @@
   "nodes": {
     "hardware": {
       "locked": {
-        "lastModified": 1793646763,
-        "narHash": "sha256-FoJKQZqwCZtYszeeqp0DrvkG6KqjCHZjoQtcNseoHME=",
+        "lastModified": 1796856250,
+        "narHash": "sha256-PbtlMcyTFaieIWZWgymA5UaJ/VUw20pGU4QdrY/F8oI=",
         "path": "/etc/nixos",
         "type": "path"
       },
