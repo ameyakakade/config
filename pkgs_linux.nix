@@ -11,5 +11,6 @@
       docker
       docker-compose
       lan-mouse
+      sddm-astronaut
     ];
 }

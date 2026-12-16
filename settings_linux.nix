@@ -66,6 +66,22 @@
     BindReadOnlyPaths = [ "/home/ameya/Music" ];
   };
 
+  services.displayManager = {
+    sddm = {
+      enable         = true;
+      wayland.enable = true;
+      package = pkgs.kdePackages.sddm;
+      extraPackages = with pkgs; [kdePackages.qtmultimedia kdePackages.qt5compat];
+      theme = "sddm-astronaut-theme";
+    };
+    # sddm.settings = {
+      # Theme = {
+        # CursorTheme = "Bibata-Modern-Amber";
+        # CursorSize = 24;
+      # };
+    # };
+  };
+      
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."ameya" = {
     isNormalUser = true;
@@ -74,6 +90,13 @@
     packages = with pkgs; [];
   };
 
+  users.users."avani" = {
+    isNormalUser = true;
+    description = "Avani";
+    extraGroups = [ "networkmanager" ];
+    packages = [];
+  };
+  
   users.defaultUserShell = pkgs.fish;
 
   # Allow unfree packages
