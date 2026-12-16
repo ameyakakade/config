@@ -6,6 +6,12 @@
 
 {
 
+  services.logind.settings.Login = {
+    HandlePowerKey     = "ignore";
+    HandleSuspendKey   = "ignore";
+    HandleHibernateKey = "ignore";
+  };
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -134,7 +140,6 @@
           main = {
 	    esc = "capslock";
             capslock = "overload(control, esc)";
-
             rightcontrol = "overload(meta, f23)";
             leftcontrol = "overload(meta, f23)";
 
