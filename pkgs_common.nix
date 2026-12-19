@@ -29,6 +29,7 @@
       vim
       cloc
       exiftool
+      direnv
 
       lean
       cabal-install
