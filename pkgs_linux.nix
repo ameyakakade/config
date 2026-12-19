@@ -12,5 +12,7 @@
       docker-compose
       lan-mouse
       sddm-astronaut
+      reaper
+      dolphin-emu
     ];
 }

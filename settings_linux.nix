@@ -54,7 +54,7 @@
   };
 
   services.tailscale.enable = true;
-    
+
   services.navidrome = {
     enable = true;
     openFirewall = true;
@@ -66,17 +66,19 @@
   };
 
 
-    # MOVE MUSIC FOLDER OUT OF HOME
+    # MOVE MUSIC FOLDER OUT OF MY HOME
   systemd.services.navidrome.serviceConfig = {
     ProtectHome = lib.mkForce false;
     BindReadOnlyPaths = [ "/home/ameya/Music" ];
   };
 
+  services.desktopManager.plasma6.enable = true;
+
   services.displayManager = {
     sddm = {
       enable         = true;
       wayland.enable = true;
-      package = pkgs.kdePackages.sddm;
+      #package = pkgs.kdePackages.sddm;
       extraPackages = with pkgs; [kdePackages.qtmultimedia kdePackages.qt5compat];
       theme = "sddm-astronaut-theme";
     };
@@ -87,8 +89,7 @@
       # };
     # };
   };
-      
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+
   users.users."ameya" = {
     isNormalUser = true;
     description = "Ameya";
@@ -102,7 +103,6 @@
     extraGroups = [ "networkmanager" ];
     packages = [];
   };
-  
   users.defaultUserShell = pkgs.fish;
 
   # Allow unfree packages
@@ -114,7 +114,13 @@
   programs.firefox.enable = true;
   programs.sway.enable = true;
   programs.fish.enable = true;
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      libx11
+      sdl3
+    ];
+  };
 
   fonts.packages = with pkgs; [
     noto-fonts
@@ -131,23 +137,23 @@
   services.keyd = {
     enable = true;
     keyboards = {
-    # The name is just the name of the configuration file, it does not really matter
+      # The name is just the name of the configuration file, it does not really matter
       default = {
         ids = [ "*" ]; # what goes into the [id] section, here we select all keyboards
         # Everything but the ID section:
         settings = {
           # The main layer, if you choose to declare it in Nix
           main = {
-	    esc = "capslock";
+	          esc = "capslock";
             capslock = "overload(control, esc)";
-            rightcontrol = "overload(meta, f23)";
-            leftcontrol = "overload(meta, f23)";
+            #rightcontrol = "overload(meta, f23)";
+            #leftcontrol = "overload(meta, f23)";
 
-	    leftalt = "leftcontrol";
-	    rightalt = "rightcontrol";
+	          #leftalt = "leftcontrol";
+	          #rightalt = "rightcontrol";
 
-	    compose = "rightalt";
-	    leftmeta = "leftalt";
+	          #compose = "rightalt";
+	          #leftmeta = "leftalt";
           };
           otherlayer = {};
         };
