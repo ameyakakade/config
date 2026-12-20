@@ -12,6 +12,13 @@
     HandleHibernateKey = "ignore";
   };
 
+  systemd.sleep.settings.Sleep = {
+    AllowHibernation = "no";
+    AllowHybridSleep = "no";
+    AllowSuspend = "no";
+    AllowSuspendThenHibernate = "no";
+  };
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -73,7 +80,21 @@
   };
 
   services.desktopManager.plasma6.enable = true;
-  services.displayManager.plasma-login-manager.enable = true;
+  # services.displayManager.plasma-login-manager.enable = true;
+
+  services.xserver = {
+    enable = true;
+    windowManager.i3.enable = true;
+  };
+
+  services.xrdp = {
+    enable = true;
+    defaultWindowManager = "i3";
+    openFirewall = true;
+  };
+
+  services.pipewire.enable = true;
+  security.rtkit.enable = true;
 
   services.displayManager = {
     #sddm = {
@@ -127,6 +148,7 @@
   };
 
   hardware.graphics.enable = true;
+  hardware.bluetooth.enable = true;
 
   fonts.packages = with pkgs; [
     noto-fonts

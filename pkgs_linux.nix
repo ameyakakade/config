@@ -15,6 +15,9 @@
       pkgs.sddm-astronaut
       pkgs.reaper
       pkgs.dolphin-emu
+      pkgs.kdePackages.krdp
+      pkgs.st
+      pkgs.gcc
       prism
     ];
 }
