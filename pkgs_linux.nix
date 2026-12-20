@@ -1,18 +1,20 @@
 {
   pkgs,
   lib,
+  prism,
   ...
 }:
 {
   environment.systemPackages =
-    with pkgs ;[
-      emacs-gtk
-      alsa-utils
-      docker
-      docker-compose
-      lan-mouse
-      sddm-astronaut
-      reaper
-      dolphin-emu
+    [
+      pkgs.emacs-gtk
+      pkgs.alsa-utils
+      pkgs.docker
+      pkgs.docker-compose
+      pkgs.lan-mouse
+      pkgs.sddm-astronaut
+      pkgs.reaper
+      pkgs.dolphin-emu
+      prism
     ];
 }

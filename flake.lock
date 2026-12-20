@@ -2,14 +2,30 @@
   "nodes": {
     "hardware": {
       "locked": {
-        "lastModified": 1796856250,
-        "narHash": "sha256-PbtlMcyTFaieIWZWgymA5UaJ/VUw20pGU4QdrY/F8oI=",
+        "lastModified": 1797699505,
+        "narHash": "sha256-FoJKQZqwCZtYszeeqp0DrvkG6KqjCHZjoQtcNseoHME=",
         "path": "/etc/nixos",
         "type": "path"
       },
       "original": {
         "path": "/etc/nixos",
         "type": "path"
+      }
+    },
+    "libnbtplusplus": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1772016279,
+        "narHash": "sha256-7itkptyjoRcXfGLwg1/jxajetZ3a4mDc66+w4X6yW8s=",
+        "owner": "PrismLauncher",
+        "repo": "libnbtplusplus",
+        "rev": "687e43031df0dc641984b4256bcca50d5b3f7de3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "PrismLauncher",
+        "repo": "libnbtplusplus",
+        "type": "github"
       }
     },
     "nix-darwin": {
@@ -65,6 +81,19 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1793876309,
+        "narHash": "sha256-Q62pssAT9r01POiSyXW0IPXBWhntiKqMhzlsp3bsl5I=",
+        "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1108983.f9a75f41be3a/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
     "npmpd": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -84,12 +113,32 @@
         "type": "github"
       }
     },
+    "prism": {
+      "inputs": {
+        "libnbtplusplus": "libnbtplusplus",
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1796389065,
+        "narHash": "sha256-jFYfU0RmIygXEcUUCQf/qWDb6VcqrkO1AiCM7SlUc0I=",
+        "owner": "Diegiwg",
+        "repo": "PrismLauncher-Cracked",
+        "rev": "3a4fc0127088d3f1cc1064a8f66ea547953f883e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Diegiwg",
+        "repo": "PrismLauncher-Cracked",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "hardware": "hardware",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
-        "npmpd": "npmpd"
+        "npmpd": "npmpd",
+        "prism": "prism"
       }
     }
   },

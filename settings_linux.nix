@@ -73,15 +73,16 @@
   };
 
   services.desktopManager.plasma6.enable = true;
+  services.displayManager.plasma-login-manager.enable = true;
 
   services.displayManager = {
-    sddm = {
-      enable         = true;
-      wayland.enable = true;
-      #package = pkgs.kdePackages.sddm;
-      extraPackages = with pkgs; [kdePackages.qtmultimedia kdePackages.qt5compat];
-      theme = "sddm-astronaut-theme";
-    };
+    #sddm = {
+    #  enable         = true;
+    #  wayland.enable = true;
+    #  #package = pkgs.kdePackages.sddm;
+    #  extraPackages = with pkgs; [kdePackages.qtmultimedia kdePackages.qt5compat];
+    #  theme = "sddm-astronaut-theme";
+    #};
     # sddm.settings = {
       # Theme = {
         # CursorTheme = "Bibata-Modern-Amber";
@@ -114,13 +115,18 @@
   programs.firefox.enable = true;
   programs.sway.enable = true;
   programs.fish.enable = true;
+  programs.steam.enable = true;
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
       libx11
       sdl3
+      stdenv.cc.cc.lib
+      vulkan-loader
     ];
   };
+
+  hardware.graphics.enable = true;
 
   fonts.packages = with pkgs; [
     noto-fonts
