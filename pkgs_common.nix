@@ -31,6 +31,7 @@
       exiftool
       direnv
       helix
+      anki-bin
 
       lean
       cabal-install
