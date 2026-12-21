@@ -30,6 +30,7 @@
       cloc
       exiftool
       direnv
+      helix
 
       lean
       cabal-install
