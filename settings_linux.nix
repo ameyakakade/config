@@ -19,6 +19,10 @@
     AllowSuspendThenHibernate = "no";
   };
 
+  powerManagement.powerUpCommands = ''
+  ${pkgs.hdparm}/bin/hdparm -B 254 /dev/sda
+  '';
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -66,9 +70,10 @@
     enable = true;
     openFirewall = true;
     settings = {
-       MusicFolder = "/home/ameya/Music/";
-       Address = "0.0.0.0";
-       PID.Album = "folder";
+      TranscodingCacheSize = "10GB";
+      MusicFolder = "/home/ameya/Music/";
+      Address = "0.0.0.0";
+      PID.Album = "folder";
      };
   };
 
@@ -122,9 +127,26 @@
   users.users."avani" = {
     isNormalUser = true;
     description = "Avani";
-    extraGroups = [ "networkmanager" ];
+    extraGroups = [];
     packages = [];
   };
+
+  security.polkit.enable = true;
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (subject.user == "avani" &&
+          action.id.indexOf("org.freedesktop.NetworkManager.") == 0) {
+        return polkit.Result.NO;
+      }
+    });
+    polkit.addRule(function(action, subject) {
+      if (subject.user == "avani" &&
+          /^org\.freedesktop\.login1\.(power-off|reboot|halt|suspend|hibernate)/.test(action.id)) {
+        return polkit.Result.NO;
+      }
+    });
+  '';
+  
   users.defaultUserShell = pkgs.fish;
 
   # Allow unfree packages
@@ -136,7 +158,6 @@
   programs.firefox.enable = true;
   programs.sway.enable = true;
   programs.fish.enable = true;
-  programs.steam.enable = true;
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
@@ -172,8 +193,7 @@
         settings = {
           # The main layer, if you choose to declare it in Nix
           main = {
-	          esc = "capslock";
-            capslock = "overload(control, esc)";
+            capslock = "overload(control, capslock)";
             #rightcontrol = "overload(meta, f23)";
             #leftcontrol = "overload(meta, f23)";
 
